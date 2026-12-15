@@ -15,7 +15,7 @@ import { openAvailability } from "./availability.js?v=2026-10-21.1";
    - Bitácoras de clase
 */
 
-const BUILD = "2026-12-ayuda.3";
+const BUILD = "2026-12-aviso.1";
 
 /* Safari iOS puede superponer su barra inferior sobre los elementos fixed.
    VisualViewport entrega el área realmente visible; conservamos la diferencia
@@ -2125,10 +2125,60 @@ async function handleTeacherQrDecoded(decodedText) {
   });
 }
 
-document.addEventListener("click", event => {
-  if (!event.target.closest?.("[data-home-emergency]")) return;
+let teacherHelpAttempt = null;
+let teacherHelpSending = false;
+
+async function requestTeacherHelp() {
   const dialog = $("#homeEmergencyDialog");
-  if (dialog && !dialog.open) dialog.showModal();
+  const status = $("#homeEmergencyStatus");
+  if (!dialog || !status) return;
+  if (!dialog.open) dialog.showModal();
+  if (teacherHelpSending) return;
+
+  const user = getAuth().currentUser;
+  const test = new URLSearchParams(location.search).get("pruebaAyuda") === "1";
+  if (!user) {
+    status.textContent = "Vuelve a iniciar sesión para avisar a coordinación.";
+    return;
+  }
+  if (teacherHelpAttempt?.uid !== user.uid || teacherHelpAttempt?.test !== test) {
+    teacherHelpAttempt = { uid: user.uid, test, id: crypto.randomUUID() };
+  }
+  teacherHelpSending = true;
+  status.textContent = test ? "Modo de prueba. Verificando la conexión con el CRM…" : "Enviando un aviso a coordinación…";
+  try {
+    const token = await user.getIdToken();
+    const response = await fetch("https://us-central1-musicala-crm.cloudfunctions.net/alertaDocenteHUB", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ id: teacherHelpAttempt.id, test }),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      status.textContent = result.error || "No se pudo confirmar el aviso.";
+      return;
+    }
+    if (result.pending) {
+      status.textContent = "El CRM registró el aviso y todavía está procesando el envío. Vuelve a tocar la campanita para consultar el resultado.";
+      return;
+    }
+    teacherHelpAttempt = null;
+    if (result.test) {
+      status.textContent = `Prueba correcta. El CRM encontró ${result.total} destinos de WhatsApp. Esta prueba no envió alertas.`;
+    } else if (result.accepted > 0) {
+      status.textContent = `Aviso registrado. WhatsApp aceptó ${result.accepted} de ${result.total} envíos a coordinación.`;
+    } else {
+      status.textContent = "El aviso quedó en el CRM, pero WhatsApp no confirmó ningún envío. Si necesitas atención inmediata, llama al 123.";
+    }
+  } catch {
+    status.textContent = "No se pudo confirmar el aviso. Revisa tu conexión. Si necesitas atención inmediata, llama al 123.";
+  } finally {
+    teacherHelpSending = false;
+  }
+}
+
+document.addEventListener("click", event => {
+  if (event.target.closest?.("[data-home-emergency]")) void requestTeacherHelp();
 });
 
 function renderTeacherManualPanel(mode) {
@@ -6168,7 +6218,7 @@ function renderSoportePanelHTML() {
       <h3><span aria-hidden="true">❓</span> ¿Cómo funciona esta app?</h3>
       <div class="supSteps">
         <div class="supStep">Revisa tu información y accesos asignados al iniciar sesión.</div>
-        <div class="supStep">Toca la campanita 🔔 de la esquina inferior para pedir ayuda en cualquier momento. Se abrirán las opciones de contacto. Si necesitas atención inmediata, elige «Llamar al 123».</div>
+        <div class="supStep">Toca la campanita 🔔 de la esquina inferior cuando necesites ayuda. Al tocarla se registra la solicitud en el CRM y se intenta avisar por WhatsApp a coordinación. Revisa en pantalla el estado del envío. Para atención inmediata, usa «Llamar al 123».</div>
         <div class="supStep">Para clases en sede, registra ingreso y salida escaneando el QR.</div>
         <div class="supStep">Para clases a hogar o virtuales, usa el registro manual.</div>
         <div class="supStep">Al terminar tus clases, completa la bitácora para dejar evidencia.</div>

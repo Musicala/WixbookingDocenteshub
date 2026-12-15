@@ -249,14 +249,14 @@
   <dialog id="homeEmergencyDialog" class="home-emergency-dialog" aria-labelledby="homeEmergencyTitle">
           <form method="dialog">
             <header><h2 id="homeEmergencyTitle">Pedir ayuda</h2></header>
-            <p>Si necesitas atención inmediata, puedes llamar al 123.</p>
+            <p id="homeEmergencyStatus" role="status" aria-live="polite">Enviando un aviso a coordinación…</p>
             <div class="home-emergency-actions">
-              <a class="home-emergency-button" href="tel:123">Llamar al 123</a>
-              <button class="btnGhost" type="submit">Cerrar</button>
+              <a class="btnGhost" href="tel:123">Llamar al 123</a>
+              <button class="btnGhost" value="close" type="submit">Cerrar</button>
             </div>
           </form>
         </dialog>
-        <script type="module" src="./app.js?v=2026-12-ayuda.3"></script>
+        <script type="module" src="./app.js?v=2026-12-aviso.1"></script>
       <noscript>Esta app necesita JavaScript para funcionar.</noscript>
     </div>
   </div>
