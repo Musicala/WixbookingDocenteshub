@@ -4926,3 +4926,49 @@ body{
 .availabilityStatus { color:#075e59; font-weight:700; }
 .availabilityForm [hidden] { display:none; }
 @media(max-width:520px) { .availabilityForm { grid-template-columns:1fr; } }
+
+.home-emergency-access {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
+  margin: .85rem 0;
+  padding: .75rem .9rem;
+  border: 1px solid #e5b5ba;
+  border-radius: .8rem;
+  color: #551822;
+  background: #fff5f5;
+}
+.home-emergency-access p, .home-emergency-dialog p { margin: .25rem 0 0; }
+.home-emergency-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .6rem .9rem;
+  border: 1px solid #9d1c2e;
+  border-radius: .65rem;
+  background: #9d1c2e;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.home-emergency-button:hover { background: #7e1725; }
+.home-emergency-button:focus-visible { outline: 3px solid #251a39; outline-offset: 3px; }
+.home-emergency-dialog {
+  width: min(32rem, calc(100% - 1.5rem));
+  color: #241629;
+  background: #fff;
+  border: 1px solid #e5b5ba;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.home-emergency-dialog::backdrop { background: #1c1428a0; }
+.home-emergency-dialog h2 { margin: 0 0 .55rem; font-size: 1.3rem; }
+.home-emergency-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin: .85rem 0; }
+@media (max-width: 460px) {
+  .home-emergency-access .home-emergency-button, .home-emergency-actions > * { width: 100%; }
+}

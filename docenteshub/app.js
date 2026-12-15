@@ -15,7 +15,7 @@ import { openAvailability } from "./availability.js?v=2026-10-21.1";
    - Bitácoras de clase
 */
 
-const BUILD = "2026-10-21.1";
+const BUILD = "2026-12-hogar.2";
 
 /* Safari iOS puede superponer su barra inferior sobre los elementos fixed.
    VisualViewport entrega el área realmente visible; conservamos la diferencia
@@ -2125,6 +2125,12 @@ async function handleTeacherQrDecoded(decodedText) {
   });
 }
 
+document.addEventListener("click", event => {
+  if (!event.target.closest?.("[data-home-emergency]")) return;
+  const dialog = $("#homeEmergencyDialog");
+  if (dialog && !dialog.open) dialog.showModal();
+});
+
 function renderTeacherManualPanel(mode) {
   const isHome = mode === "hogar";
   const title = isHome ? "Clase a hogar" : "Clase virtual";
@@ -2139,6 +2145,7 @@ function renderTeacherManualPanel(mode) {
         <span>${escapeHtml(emailKey(APP_STATE.activeUser))}</span>
       </div>
       <button class="btnGoogle" id="teacherManualConfirm" type="button">${escapeHtml(buttonText)}</button>
+      ${isHome ? '<button class="home-emergency-button" type="button" data-home-emergency>Emergencia en Hogar</button>' : ""}
     </div>
   `);
 

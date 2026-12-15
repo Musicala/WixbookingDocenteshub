@@ -28,7 +28,7 @@
   <meta name="apple-mobile-web-app-title" content="Musicala Docentes" />
 
   <title>Musicala Docentes Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=2026-10-21.1" />
+  <link rel="stylesheet" href="./styles.css?v=2026-12-hogar.2" />
 </head>
 
 <body>
@@ -122,6 +122,13 @@
         </header>
 
         <!-- Grid de accesos -->
+        <aside class="home-emergency-access" aria-label="Seguridad en clases a hogar">
+          <div>
+            <strong>Seguridad en clases a hogar</strong>
+            <p>Si te sientes vulnerable o en peligro, toca el botón para pedir ayuda.</p>
+          </div>
+          <button class="home-emergency-button" type="button" data-home-emergency>Emergencia en Hogar</button>
+        </aside>
         <section class="grid" id="grid" aria-label="Accesos"></section>
 
         <div class="toast" id="toast-app" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -245,7 +252,17 @@
       </main>
 
       <script src="https://unpkg.com/html5-qrcode"></script>
-  <script type="module" src="./app.js?v=2026-10-21.1"></script>
+  <dialog id="homeEmergencyDialog" class="home-emergency-dialog" aria-labelledby="homeEmergencyTitle">
+          <form method="dialog">
+            <header><h2 id="homeEmergencyTitle">Ayuda en clase a hogar</h2></header>
+            <p>Si estás en peligro inmediato, llama al 123. Si puedes hacerlo con seguridad, aléjate de la situación y comunica tu ubicación a quien te atienda.</p>
+            <div class="home-emergency-actions">
+              <a class="home-emergency-button" href="tel:123">Llamar al 123</a>
+              <button class="btnGhost" type="submit">Cerrar</button>
+            </div>
+          </form>
+        </dialog>
+        <script type="module" src="./app.js?v=2026-12-hogar.2"></script>
       <noscript>Esta app necesita JavaScript para funcionar.</noscript>
     </div>
   </div>
