@@ -28,7 +28,7 @@
   <meta name="apple-mobile-web-app-title" content="Musicala Docentes" />
 
   <title>Musicala Docentes Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=2026-12-hogar.2" />
+  <link rel="stylesheet" href="./styles.css?v=2026-12-ayuda.3" />
 </head>
 
 <body>
@@ -122,13 +122,7 @@
         </header>
 
         <!-- Grid de accesos -->
-        <aside class="home-emergency-access" aria-label="Seguridad en clases a hogar">
-          <div>
-            <strong>Seguridad en clases a hogar</strong>
-            <p>Si te sientes vulnerable o en peligro, toca el botón para pedir ayuda.</p>
-          </div>
-          <button class="home-emergency-button" type="button" data-home-emergency>Emergencia en Hogar</button>
-        </aside>
+        <button class="hub-help-bell hub-help-bell--fixed" type="button" aria-label="Pedir ayuda" title="Pedir ayuda" aria-haspopup="dialog" data-home-emergency><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
         <section class="grid" id="grid" aria-label="Accesos"></section>
 
         <div class="toast" id="toast-app" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -254,15 +248,15 @@
       <script src="https://unpkg.com/html5-qrcode"></script>
   <dialog id="homeEmergencyDialog" class="home-emergency-dialog" aria-labelledby="homeEmergencyTitle">
           <form method="dialog">
-            <header><h2 id="homeEmergencyTitle">Ayuda en clase a hogar</h2></header>
-            <p>Si estás en peligro inmediato, llama al 123. Si puedes hacerlo con seguridad, aléjate de la situación y comunica tu ubicación a quien te atienda.</p>
+            <header><h2 id="homeEmergencyTitle">Pedir ayuda</h2></header>
+            <p>Si necesitas atención inmediata, puedes llamar al 123.</p>
             <div class="home-emergency-actions">
               <a class="home-emergency-button" href="tel:123">Llamar al 123</a>
               <button class="btnGhost" type="submit">Cerrar</button>
             </div>
           </form>
         </dialog>
-        <script type="module" src="./app.js?v=2026-12-hogar.2"></script>
+        <script type="module" src="./app.js?v=2026-12-ayuda.3"></script>
       <noscript>Esta app necesita JavaScript para funcionar.</noscript>
     </div>
   </div>
